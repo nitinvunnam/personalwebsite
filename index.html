@@ -153,6 +153,35 @@
     .contact { margin-top: 1.5rem; }
     .contact h2 { margin: 0; font-size: 1rem; }
     .contact p { margin: .4rem 0 0; font-size: 1rem; overflow-wrap: anywhere; }
+
+    .experience { margin-top: 2.5rem; }
+    .experience h2 { margin: 0 0 .5rem; font-size: 1rem; }
+    .experience-list { margin: 0; padding: 0; list-style: none; }
+    .experience-row {
+      display: grid;
+      grid-template-columns: 3rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .company-icon {
+      display: grid;
+      width: 3rem;
+      height: 3rem;
+      place-items: center;
+      border: 1px solid var(--rule);
+      border-radius: .6rem;
+    }
+    .base-icon { font-size: 1.55rem; font-weight: 650; }
+    .experience-row h3 { margin: 0 0 .25rem; font-size: 1rem; font-weight: 600; }
+    .experience-row p { margin: 0; font-size: .95rem; line-height: 1.5; }
+    .experience-date { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+    @media (max-width: 40rem) {
+      .experience-row { grid-template-columns: 3rem minmax(0, 1fr); gap: .4rem 1rem; }
+      .company-icon { grid-row: span 2; }
+      .experience-date { grid-column: 2; }
+    }
   </style>
 </head>
 <body>
@@ -189,6 +218,32 @@
           </section>
         </div>
       </div>
+      <section class="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <ul class="experience-list">
+          <li class="experience-row">
+            <span class="company-icon base-icon" aria-hidden="true">B</span>
+            <div>
+              <h3>Base Power Company</h3>
+              <p>Incoming Software Engineer Intern</p>
+            </div>
+            <span class="experience-date">Spring 2027</span>
+          </li>
+          <li class="experience-row">
+            <span class="company-icon" aria-hidden="true">
+              <svg width="37" height="28" viewBox="0 0 50 38" fill="none">
+                <text x="25" y="23" text-anchor="middle" fill="#27231f" font-family="Arial, sans-serif" font-size="24" font-weight="600">aws</text>
+                <path d="M8 29c10 6 23 6 33-1M36 27l6 .5-1.5 5" stroke="#d88927" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Amazon Web Services</h3>
+              <p>Software Development Engineer Intern</p>
+            </div>
+            <span class="experience-date">June – August 2026</span>
+          </li>
+        </ul>
+      </section>
     </main>
     <footer><span>&copy; Nitin Vunnam</span></footer>
   </div>
