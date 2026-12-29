@@ -374,21 +374,47 @@
       shots++;
       const start = performance.now();
       const made = Math.abs(aim.x - hoop.x) < 21 && Math.abs(aim.y - hoop.y) < 17;
+      const approachDuration = 850;
+      const gravity = 650;
+      const floor = 208;
+      const downwardSpeed = (aim.y - origin.y + 115 * Math.PI) / (approachDuration / 1000);
+      const fallDuration = (Math.sqrt(downwardSpeed * downwardSpeed + 2 * gravity * (floor - aim.y)) - downwardSpeed) / gravity;
+      const impactSpeed = downwardSpeed + gravity * fallDuration;
+      const bounceSpeed = impactSpeed * .3;
+      const bounceDuration = 2 * bounceSpeed / gravity;
+      let scored = false;
       flight = { aim, start };
+
       function frame(now) {
-        const progress = Math.min((now - start) / 850, 1);
-        draw({
-          x: origin.x + (aim.x - origin.x) * progress,
-          y: origin.y + (aim.y - origin.y) * progress - 115 * Math.sin(Math.PI * progress)
-        });
-        if (progress < 1) {
-          requestAnimationFrame(frame);
-          return;
+        const elapsed = now - start;
+        if (elapsed < approachDuration) {
+          const progress = elapsed / approachDuration;
+          const horizontalProgress = 1 - (1 - progress) * (1 - progress);
+          draw({
+            x: origin.x + (aim.x - origin.x) * horizontalProgress,
+            y: origin.y + (aim.y - origin.y) * progress - 115 * Math.sin(Math.PI * progress)
+          });
+        } else {
+          const fallTime = (elapsed - approachDuration) / 1000;
+          let height = aim.y + downwardSpeed * fallTime + .5 * gravity * fallTime * fallTime;
+          if (fallTime >= fallDuration) {
+            const bounceTime = Math.min(fallTime - fallDuration, bounceDuration);
+            height = floor - bounceSpeed * bounceTime + .5 * gravity * bounceTime * bounceTime;
+          }
+          draw({ x: aim.x, y: height });
+
+          if (!scored && (!made || height >= hoop.y + 40)) {
+            scored = true;
+            if (made) baskets++;
+            status.textContent = (made ? 'Swish! ' : 'Try again! ') + baskets + ' baskets · ' + shots + ' shots';
+          }
+          if (fallTime >= fallDuration + bounceDuration + .35) {
+            flight = null;
+            draw();
+            return;
+          }
         }
-        flight = null;
-        if (made) baskets++;
-        status.textContent = (made ? 'Swish! ' : 'Try again! ') + baskets + ' baskets · ' + shots + ' shots';
-        draw();
+        requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
     }
