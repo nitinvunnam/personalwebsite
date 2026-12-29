@@ -186,19 +186,38 @@
       .company-icon { grid-row: span 2; }
       .experience-date { grid-column: 2; }
     }
+
+    .tower-button { padding: 0; background: transparent; cursor: pointer; position: relative; }
+    .tower-button:focus-visible { outline: 2px solid #bf5700; outline-offset: 4px; }
+    .tower-button svg { transition: filter .25s; }
+    .tower-button[aria-pressed="true"] .tower-windows { stroke: #bf5700; }
+    .tower-button[aria-pressed="true"] svg { filter: drop-shadow(0 0 4px #bf570060); }
+    .tower-message { position: absolute; left: 3.1rem; white-space: nowrap; opacity: 0; color: #bf5700; pointer-events: none; }
+    .tower-button[aria-pressed="true"] .tower-message { animation: hook-em .45s ease-out forwards; }
+    @keyframes hook-em { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .basketball { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+    .basketball h2 { margin: 0 0 .4rem; font-size: 1rem; }
+    .basketball p { font-size: .9rem; margin-bottom: .4rem; }
+    .basketball canvas { display: block; width: 100%; max-width: 30rem; height: auto; touch-action: none; border-radius: .5rem; }
+    .basketball canvas:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .tower-button svg { transition: none; }
+      .tower-button[aria-pressed="true"] .tower-message { animation: none; opacity: 1; }
+    }
   </style>
 </head>
 <body>
   <div class="page">
     <header>
-      <span class="monogram" role="img" aria-label="UT Austin Tower">
+      <button class="monogram tower-button" type="button" aria-label="Light up the UT Tower" aria-pressed="false">
         <svg width="23" height="27" viewBox="0 0 32 36" aria-hidden="true" fill="#000">
           <path d="M4 35V17h3v-2h3v-3h1V5h-1V3h3V1h6v2h3v2h-1v7h1v3h3v2h3v18z"/>
-          <path d="M12.5 6v4m3.5-4v4m3.5-4v4M10 20v2m6-2v2m6-2v2M10 25v2m6-2v2m6-2v2M10 30v2m6-2v2m6-2v2" fill="none" stroke="var(--paper)" stroke-width="1.5"/>
+          <path class="tower-windows" d="M12.5 6v4m3.5-4v4m3.5-4v4M10 20v2m6-2v2m6-2v2M10 25v2m6-2v2m6-2v2M10 30v2m6-2v2m6-2v2" fill="none" stroke="var(--paper)" stroke-width="1.5"/>
           <circle cx="16" cy="13.5" r="2" fill="var(--paper)"/>
           <path d="M16 12.3v1.2h1" fill="none" stroke="#000" stroke-width=".55" stroke-linecap="round"/>
         </svg>
-      </span>
+      <span class="tower-message" aria-hidden="true">Hook ’em! 🤘</span>
+      </button>
       <a class="linkedin" href="https://www.linkedin.com/in/nitin-vunnam/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><span aria-hidden="true">in</span></a>
     </header>
     <main>
@@ -258,8 +277,149 @@
           </section>
         </div>
       </div>
+      <section class="basketball" aria-labelledby="basketball-heading">
+        <h2 id="basketball-heading">Shoot a hoop</h2>
+        <p>Drag the ball back to aim, then release. Or focus the court and press Space.</p>
+        <canvas id="basketball-court" width="480" height="240" tabindex="0" aria-label="Basketball shooting game. Drag the ball to aim and release to shoot, or press Space."></canvas>
+        <p id="basketball-status" role="status" aria-live="polite">0 baskets · 0 shots</p>
+      </section>
     </main>
     <footer><span>&copy; Nitin Vunnam</span></footer>
   </div>
+  <script>
+    const tower = document.querySelector('.tower-button');
+    tower.addEventListener('click', () => {
+      const lit = tower.getAttribute('aria-pressed') !== 'true';
+      tower.setAttribute('aria-pressed', String(lit));
+      tower.setAttribute('aria-label', lit ? 'Turn off the UT Tower lights' : 'Light up the UT Tower');
+    });
+
+    const court = document.getElementById('basketball-court');
+    const context = court.getContext('2d');
+    const status = document.getElementById('basketball-status');
+    const origin = { x: 85, y: 190 };
+    const hoop = { x: 365, y: 105 };
+    let drag = null;
+    let flight = null;
+    let baskets = 0;
+    let shots = 0;
+
+    function position(event) {
+      const bounds = court.getBoundingClientRect();
+      return { x: (event.clientX - bounds.left) * 480 / bounds.width, y: (event.clientY - bounds.top) * 240 / bounds.height };
+    }
+
+    function target(point) {
+      return { x: Math.max(20, Math.min(460, origin.x + (origin.x - point.x) * 3)), y: Math.max(30, Math.min(210, origin.y + (origin.y - point.y) * 3)) };
+    }
+
+    function draw(ball = origin) {
+      context.clearRect(0, 0, 480, 240);
+      context.strokeStyle = '#dfd5c5';
+      context.lineWidth = 1;
+      context.beginPath();
+      context.moveTo(20, 220);
+      context.lineTo(460, 220);
+      context.stroke();
+      context.strokeStyle = '#27231f';
+      context.lineWidth = 3;
+      context.strokeRect(392, 55, 8, 65);
+      context.lineWidth = 1;
+      context.beginPath();
+      context.moveTo(344, 109);
+      context.lineTo(352, 140);
+      context.lineTo(378, 140);
+      context.lineTo(386, 109);
+      context.moveTo(351, 110);
+      context.lineTo(375, 140);
+      context.moveTo(379, 110);
+      context.lineTo(355, 140);
+      context.stroke();
+      context.strokeStyle = '#bf5700';
+      context.lineWidth = 4;
+      context.beginPath();
+      context.ellipse(365, 106, 23, 4, 0, 0, Math.PI * 2);
+      context.stroke();
+      if (drag) {
+        const aim = target(drag);
+        context.setLineDash([4, 5]);
+        context.strokeStyle = '#a29580';
+        context.lineWidth = 1;
+        context.beginPath();
+        context.moveTo(origin.x, origin.y);
+        context.quadraticCurveTo((origin.x + aim.x) / 2, Math.min(origin.y, aim.y) - 100, aim.x, aim.y);
+        context.stroke();
+        context.setLineDash([]);
+        context.beginPath();
+        context.arc(aim.x, aim.y, 5, 0, Math.PI * 2);
+        context.stroke();
+      }
+      context.fillStyle = '#bf5700';
+      context.strokeStyle = '#27231f';
+      context.lineWidth = 1.2;
+      context.beginPath();
+      context.arc(ball.x, ball.y, 12, 0, Math.PI * 2);
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(ball.x - 12, ball.y);
+      context.lineTo(ball.x + 12, ball.y);
+      context.moveTo(ball.x, ball.y - 12);
+      context.lineTo(ball.x, ball.y + 12);
+      context.stroke();
+    }
+
+    function shoot(aim) {
+      if (flight) return;
+      shots++;
+      const start = performance.now();
+      const made = Math.abs(aim.x - hoop.x) < 21 && Math.abs(aim.y - hoop.y) < 17;
+      flight = { aim, start };
+      function frame(now) {
+        const progress = Math.min((now - start) / 850, 1);
+        draw({
+          x: origin.x + (aim.x - origin.x) * progress,
+          y: origin.y + (aim.y - origin.y) * progress - 115 * Math.sin(Math.PI * progress)
+        });
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+          return;
+        }
+        flight = null;
+        if (made) baskets++;
+        status.textContent = (made ? 'Swish! ' : 'Try again! ') + baskets + ' baskets · ' + shots + ' shots';
+        draw();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    court.addEventListener('pointerdown', event => {
+      if (flight) return;
+      const point = position(event);
+      if (Math.hypot(point.x - origin.x, point.y - origin.y) > 30) return;
+      court.setPointerCapture(event.pointerId);
+      drag = point;
+      draw();
+    });
+    court.addEventListener('pointermove', event => {
+      if (!drag) return;
+      drag = position(event);
+      draw();
+    });
+    court.addEventListener('pointerup', event => {
+      if (!drag) return;
+      const aim = target(position(event));
+      drag = null;
+      shoot(aim);
+    });
+    court.addEventListener('pointercancel', () => { drag = null; draw(); });
+    court.addEventListener('lostpointercapture', () => { if (drag) { drag = null; draw(); } });
+    court.addEventListener('keydown', event => {
+      if (event.code !== 'Space' && event.code !== 'Enter') return;
+      event.preventDefault();
+      shoot(hoop);
+    });
+    draw();
+  </script>
 </body>
 </html>
