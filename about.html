@@ -209,6 +209,38 @@
     .empty-state { font-size: .95rem; }
     .book-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
     @media (max-width: 30rem) { .book-lists { grid-template-columns: 1fr; } }
+
+    .personal-section .season-hint { margin: 0 0 1rem; font-size: .85rem; }
+    .seasons { border: 1px solid var(--rule); border-radius: .75rem; overflow: hidden; }
+    .season + .season { border-top: 1px solid var(--rule); }
+    .season summary {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 1fr) 3rem 1rem;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .season summary::-webkit-details-marker { display: none; }
+    .season summary:hover { background: #27231f05; }
+    .season summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; border-radius: .5rem; }
+    .season-year { font-weight: 650; font-size: 1rem; }
+    .season-finish { font-size: .95rem; }
+    .season-record { color: var(--muted); font-size: .9rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .season-toggle { display: grid; place-items: center; color: var(--muted); font-size: 1.2rem; }
+    .season-toggle::before { content: "+"; }
+    .season[open] .season-toggle::before { content: "−"; }
+    .championship { background: #eee4cc; }
+    .championship .season-finish { font-weight: 650; }
+    .season-roster { margin: 0 1.2rem; padding: 1rem 0 1.2rem; border-top: 1px solid var(--rule); }
+    .season-roster h4 { margin: 0 0 .5rem; font-size: .9rem; font-weight: 600; }
+    .season-roster p { font-size: .9rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    @media (max-width: 25rem) {
+      .season summary { gap: .6rem; padding: 1rem .8rem; grid-template-columns: 2.7rem minmax(0, 1fr) 2.5rem .8rem; }
+      .season-finish { font-size: .85rem; }
+    }
   </style>
 </head>
 <body>
@@ -257,8 +289,61 @@
       <section class="personal-section" aria-labelledby="fantasy-heading">
         <h2 id="fantasy-heading">Fantasy football</h2>
         <h3>Recent finishes</h3>
-        <!-- Add season, league name, and final placement here. -->
-        <p class="empty-state">Coming soon.</p>
+        <p class="season-hint">Open a season to see the roster.</p>
+        <div class="seasons">
+          <details class="season">
+            <summary>
+              <span class="season-year">2025</span>
+              <span class="season-finish">5th place</span>
+              <span class="season-record"><span class="sr-only">Record </span>9–5</span>
+              <span class="season-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="season-roster">
+              <h4>2025 roster</h4>
+              <!-- Replace this placeholder with the players from the 2025 roster. -->
+              <p>Roster coming soon.</p>
+            </div>
+          </details>
+          <details class="season championship">
+            <summary>
+              <span class="season-year">2024</span>
+              <span class="season-finish"><span aria-hidden="true">🏆</span> Champion</span>
+              <span class="season-record"><span class="sr-only">Record </span>10–4</span>
+              <span class="season-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="season-roster">
+              <h4>2024 roster</h4>
+              <!-- Replace this placeholder with the players from the 2024 roster. -->
+              <p>Roster coming soon.</p>
+            </div>
+          </details>
+          <details class="season">
+            <summary>
+              <span class="season-year">2023</span>
+              <span class="season-finish">3rd place</span>
+              <span class="season-record"><span class="sr-only">Record </span>7–7</span>
+              <span class="season-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="season-roster">
+              <h4>2023 roster</h4>
+              <!-- Replace this placeholder with the players from the 2023 roster. -->
+              <p>Roster coming soon.</p>
+            </div>
+          </details>
+          <details class="season">
+            <summary>
+              <span class="season-year">2022</span>
+              <span class="season-finish">3rd place</span>
+              <span class="season-record"><span class="sr-only">Record </span>12–2</span>
+              <span class="season-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="season-roster">
+              <h4>2022 roster</h4>
+              <!-- Replace this placeholder with the players from the 2022 roster. -->
+              <p>Roster coming soon.</p>
+            </div>
+          </details>
+        </div>
       </section>
     </main>
     <footer><span>&copy; Nitin Vunnam</span></footer>
