@@ -255,6 +255,9 @@
       filter: brightness(0) saturate(100%) invert(96%) sepia(13%) saturate(361%) hue-rotate(337deg) brightness(103%) contrast(96%)
         drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000);
     }
+    .favorite-teams { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; margin: 0; padding: 0; list-style: none; }
+    .favorite-teams li { display: flex; align-items: center; gap: .75rem; font-size: .95rem; }
+    .favorite-teams .team-logo { width: 32px; height: 32px; }
   </style>
 </head>
 <body>
@@ -296,8 +299,11 @@
       </section>
       <section class="personal-section" aria-labelledby="teams-heading">
         <h2 id="teams-heading">Favorite teams</h2>
-        <!-- Add team names and their sports here. -->
-        <p class="empty-state">Coming soon.</p>
+        <ul class="favorite-teams">
+          <li><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/dal.png" alt="" width="32" height="32" loading="lazy"><span>Dallas Cowboys</span></li>
+          <li><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/dal.png" alt="" width="32" height="32" loading="lazy"><span>Dallas Mavericks</span></li>
+          <li><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/ncaa/500/251.png" alt="" width="32" height="32" loading="lazy"><span>Texas Longhorns</span></li>
+        </ul>
       </section>
       <section class="personal-section" aria-labelledby="fantasy-heading">
         <h2 id="fantasy-heading">Fantasy football</h2>
