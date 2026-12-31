@@ -262,13 +262,23 @@
 <body>
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute; overflow: hidden;">
     <defs>
-      <filter id="team-logo-duotone" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%">
-        <feColorMatrix type="saturate" values="0"/>
-        <feComponentTransfer>
-          <feFuncR type="discrete" tableValues="0 0.980392"/>
-          <feFuncG type="discrete" tableValues="0 0.960784"/>
-          <feFuncB type="discrete" tableValues="0 0.913725"/>
-        </feComponentTransfer>
+      <filter id="team-logo-duotone" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
+        <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="gray"/>
+        <feMorphology in="gray" operator="dilate" radius=".45" result="light"/>
+        <feMorphology in="gray" operator="erode" radius=".45" result="dark"/>
+        <feComposite in="light" in2="dark" operator="arithmetic" k2="1" k3="-1" result="edges"/>
+        <feColorMatrix in="edges" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 0" result="ink"/>
+        <feComposite in="ink" in2="SourceAlpha" operator="in" result="interiorLines"/>
+        <feFlood flood-color="#faf5e9" result="cream"/>
+        <feComposite in="cream" in2="SourceAlpha" operator="in" result="fill"/>
+        <feMorphology in="SourceAlpha" operator="dilate" radius=".55" result="outer"/>
+        <feFlood flood-color="#000" result="black"/>
+        <feComposite in="black" in2="outer" operator="in" result="outline"/>
+        <feMerge>
+          <feMergeNode in="outline"/>
+          <feMergeNode in="fill"/>
+          <feMergeNode in="interiorLines"/>
+        </feMerge>
       </filter>
     </defs>
   </svg>
