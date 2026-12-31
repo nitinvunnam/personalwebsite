@@ -231,7 +231,7 @@
     .season-toggle { display: grid; place-items: center; color: var(--muted); font-size: 1.2rem; }
     .season-toggle::before { content: "+"; }
     .season[open] .season-toggle::before { content: "−"; }
-    .championship { background: #eee4cc; }
+    .championship > summary { background: #eee4cc; }
     .championship .season-finish { font-weight: 650; }
     .season-roster { margin: 0 1.2rem; padding: 1rem 0 1.2rem; border-top: 1px solid var(--rule); }
     .season-roster h4 { margin: 0 0 .5rem; font-size: .9rem; font-weight: 600; }
@@ -241,11 +241,19 @@
       .season summary { gap: .6rem; padding: 1rem .8rem; grid-template-columns: 2.7rem minmax(0, 1fr) 2.5rem .8rem; }
       .season-finish { font-size: .85rem; }
     }
-    .roster-list { margin: .75rem 0 0; font-size: .9rem; }
-    .roster-list > div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; padding: .55rem 0; }
-    .roster-list > div + div { border-top: 1px solid var(--rule); }
-    .roster-list dt { color: var(--muted); font-size: .8rem; padding-top: .1rem; }
-    .roster-list dd { margin: 0; line-height: 1.5; }
+    .roster-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 2rem;
+      margin: 1rem 0 0;
+      font-size: .9rem;
+    }
+    .roster-list dt { margin-bottom: .3rem; color: var(--muted); font-size: .75rem; letter-spacing: .04em; }
+    .roster-list dd { margin: 0; line-height: 1.6; }
+    .roster-list .roster-flex { grid-column: 1 / -1; }
+    @media (max-width: 35rem) {
+      .roster-list { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -320,12 +328,10 @@
               <h4>2024 roster</h4>
               <dl class="roster-list">
                 <div><dt>QB</dt><dd>Jared Goff</dd></div>
-                <div><dt>RB</dt><dd>Saquon Barkley</dd></div>
-                <div><dt>RB</dt><dd>Jahmyr Gibbs</dd></div>
-                <div><dt>WR</dt><dd>Malik Nabers</dd></div>
-                <div><dt>WR</dt><dd>Terry McLaurin</dd></div>
+                <div><dt>RB</dt><dd>Saquon Barkley<br>Jahmyr Gibbs</dd></div>
+                <div><dt>WR</dt><dd>Malik Nabers<br>Terry McLaurin</dd></div>
                 <div><dt>TE</dt><dd>Travis Kelce</dd></div>
-                <div><dt>FLEX</dt><dd>Rico Dowdle / Keenan Allen / Deebo Samuel</dd></div>
+                <div class="roster-flex"><dt>FLEX</dt><dd>Rico Dowdle / Keenan Allen / Deebo Samuel</dd></div>
                 <div><dt>K</dt><dd>Wil Lutz</dd></div>
                 <div><dt>D/ST</dt><dd>Denver Broncos</dd></div>
               </dl>
