@@ -241,6 +241,11 @@
       .season summary { gap: .6rem; padding: 1rem .8rem; grid-template-columns: 2.7rem minmax(0, 1fr) 2.5rem .8rem; }
       .season-finish { font-size: .85rem; }
     }
+    .roster-list { margin: .75rem 0 0; font-size: .9rem; }
+    .roster-list > div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; padding: .55rem 0; }
+    .roster-list > div + div { border-top: 1px solid var(--rule); }
+    .roster-list dt { color: var(--muted); font-size: .8rem; padding-top: .1rem; }
+    .roster-list dd { margin: 0; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -313,8 +318,17 @@
             </summary>
             <div class="season-roster">
               <h4>2024 roster</h4>
-              <!-- Replace this placeholder with the players from the 2024 roster. -->
-              <p>Roster coming soon.</p>
+              <dl class="roster-list">
+                <div><dt>QB</dt><dd>Jared Goff</dd></div>
+                <div><dt>RB</dt><dd>Saquon Barkley</dd></div>
+                <div><dt>RB</dt><dd>Jahmyr Gibbs</dd></div>
+                <div><dt>WR</dt><dd>Malik Nabers</dd></div>
+                <div><dt>WR</dt><dd>Terry McLaurin</dd></div>
+                <div><dt>TE</dt><dd>Travis Kelce</dd></div>
+                <div><dt>FLEX</dt><dd>Rico Dowdle / Keenan Allen / Deebo Samuel</dd></div>
+                <div><dt>K</dt><dd>Wil Lutz</dd></div>
+                <div><dt>D/ST</dt><dd>Denver Broncos</dd></div>
+              </dl>
             </div>
           </details>
           <details class="season">
