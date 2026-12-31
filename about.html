@@ -231,7 +231,7 @@
     .season-toggle { display: grid; place-items: center; color: var(--muted); font-size: 1.2rem; }
     .season-toggle::before { content: "+"; }
     .season[open] .season-toggle::before { content: "−"; }
-    .championship > summary { background: #eee4cc; }
+    .championship { background: #eee4cc; }
     .championship .season-finish { font-weight: 650; }
     .season-roster { margin: 0 1.2rem; padding: 1rem 0 1.2rem; border-top: 1px solid var(--rule); }
     .season-roster h4 { margin: 0 0 .5rem; font-size: .9rem; font-weight: 600; }
@@ -241,18 +241,19 @@
       .season summary { gap: .6rem; padding: 1rem .8rem; grid-template-columns: 2.7rem minmax(0, 1fr) 2.5rem .8rem; }
       .season-finish { font-size: .85rem; }
     }
-    .roster-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem 2rem;
-      margin: 1rem 0 0;
-      font-size: .9rem;
-    }
-    .roster-list dt { margin-bottom: .3rem; color: var(--muted); font-size: .75rem; letter-spacing: .04em; }
-    .roster-list dd { margin: 0; line-height: 1.6; }
-    .roster-list .roster-flex { grid-column: 1 / -1; }
-    @media (max-width: 35rem) {
-      .roster-list { grid-template-columns: 1fr; }
+    .roster-list { margin: .75rem 0 0; font-size: .9rem; }
+    .roster-list > div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; padding: .55rem 0; }
+    .roster-list > div + div { border-top: 1px solid var(--rule); }
+    .roster-list dt { color: var(--muted); font-size: .8rem; padding-top: .3rem; }
+    .roster-list dd { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: 0; line-height: 1.5; }
+    .roster-player { display: inline-flex; align-items: center; gap: .5rem; }
+    .team-logo {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(96%) sepia(13%) saturate(361%) hue-rotate(337deg) brightness(103%) contrast(96%)
+        drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000);
     }
   </style>
 </head>
@@ -273,7 +274,6 @@
     <main class="about-copy">
       <a href="./index.html">← Home</a>
       <h1>More about me</h1>
-      <p>I enjoy playing basketball, video games, and obsessing over my fantasy football lineup.</p>
       <section class="personal-section" aria-labelledby="books-heading">
         <h2 id="books-heading">Books</h2>
         <div class="book-lists">
@@ -327,13 +327,15 @@
             <div class="season-roster">
               <h4>2024 roster</h4>
               <dl class="roster-list">
-                <div><dt>QB</dt><dd>Jared Goff</dd></div>
-                <div><dt>RB</dt><dd>Saquon Barkley<br>Jahmyr Gibbs</dd></div>
-                <div><dt>WR</dt><dd>Malik Nabers<br>Terry McLaurin</dd></div>
-                <div><dt>TE</dt><dd>Travis Kelce</dd></div>
-                <div class="roster-flex"><dt>FLEX</dt><dd>Rico Dowdle / Keenan Allen / Deebo Samuel</dd></div>
-                <div><dt>K</dt><dd>Wil Lutz</dd></div>
-                <div><dt>D/ST</dt><dd>Denver Broncos</dd></div>
+                <div><dt>QB</dt><dd><span class="roster-player"><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/det.png" alt="Detroit Lions" width="26" height="26" loading="lazy"><span>Jared Goff</span></span></dd></div>
+                <div><dt>RB</dt><dd><span class="roster-player"><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/phi.png" alt="Philadelphia Eagles" width="26" height="26" loading="lazy"><span>Saquon Barkley</span></span></dd></div>
+                <div><dt>RB</dt><dd><span class="roster-player"><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/det.png" alt="Detroit Lions" width="26" height="26" loading="lazy"><span>Jahmyr Gibbs</span></span></dd></div>
+                <div><dt>WR</dt><dd><span class="roster-player"><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png" alt="New York Giants" width="26" height="26" loading="lazy"><span>Malik Nabers</span></span></dd></div>
+                <div><dt>WR</dt><dd><span class="roster-player"><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png" alt="Washington Commanders" width="26" height="26" loading="lazy"><span>Terry McLaurin</span></span></dd></div>
+                <div><dt>TE</dt><dd><span class="roster-player"><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/kc.png" alt="Kansas City Chiefs" width="26" height="26" loading="lazy"><span>Travis Kelce</span></span></dd></div>
+                <div><dt>FLEX</dt><dd><span class="roster-player"><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/dal.png" alt="Dallas Cowboys" width="26" height="26" loading="lazy"><span>Rico Dowdle</span></span> <span aria-hidden="true">/</span> <span class="roster-player"><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/chi.png" alt="Chicago Bears" width="26" height="26" loading="lazy"><span>Keenan Allen</span></span> <span aria-hidden="true">/</span> <span class="roster-player"><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/sf.png" alt="San Francisco 49ers" width="26" height="26" loading="lazy"><span>Deebo Samuel</span></span></dd></div>
+                <div><dt>K</dt><dd><span class="roster-player"><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/den.png" alt="Denver Broncos" width="26" height="26" loading="lazy"><span>Wil Lutz</span></span></dd></div>
+                <div><dt>D/ST</dt><dd><span class="roster-player"><img class="team-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/den.png" alt="Denver Broncos" width="26" height="26" loading="lazy"><span>Denver Broncos</span></span></dd></div>
               </dl>
             </div>
           </details>
